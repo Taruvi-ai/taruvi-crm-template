@@ -1,0 +1,61 @@
+# Logs
+
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+
+.vscode/*
+!.vscode/mcp.json
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.mcp.json
+.claude/*
+!.claude/agents/
+.claude/settings.local.json
+.env
+.env.local
+
+# Taruvi skills — fetched by `npm run skills`, never
+# committed, so installs stay reproducible and the tree never drifts.
+# context7-mcp and the .kiro/skills symlink are NOT Taruvi skills — they stay tracked.
+.agents/skills/
+.codex/skills/taruvi-*
+skills-lock.json
+
+# Auth secrets
+auth.json
+**/auth*.json
+.codex/auth.json
+authfiles/
+
+# Local MCP configs hold live keys — commit only the *.example.json copies
+.kiro/settings/mcp.json
+.codex/config.toml
+
+# Build artifacts
+*.zip
+
+# Python bytecode from local function authoring (functions/ is source, not a package)
+__pycache__/
+*.py[cod]
+
+# Local test/automation artifacts
+.playwright-mcp/
+.codex/log/

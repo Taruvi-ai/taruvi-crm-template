@@ -1,0 +1,38 @@
+[
+  {
+    "id": "f999b122-145c-4700-81cc-1fe88571b5e5",
+    "name": "Decision Maker",
+    "position": 0,
+    "is_active": true
+  },
+  {
+    "id": "b2626d62-cbd7-4a45-b1eb-a2451240b3d4",
+    "name": "Influencer",
+    "position": 1,
+    "is_active": true
+  },
+  {
+    "id": "1eb9167e-5cc5-431b-ab02-34107d8bb328",
+    "name": "Champion",
+    "position": 2,
+    "is_active": true
+  },
+  {
+    "id": "c182e70e-7ccb-4b58-8a5d-b525f004cdba",
+    "name": "Technical Contact",
+    "position": 3,
+    "is_active": true
+  },
+  {
+    "id": "3fece6f4-405a-4b1e-87df-99e3da4f05e2",
+    "name": "Billing Contact",
+    "position": 4,
+    "is_active": true
+  },
+  {
+    "id": "7ea3adf2-5af0-4317-89b3-ee18844e5b5b",
+    "name": "Other",
+    "position": 5,
+    "is_active": true
+  }
+]

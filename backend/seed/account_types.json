@@ -1,0 +1,32 @@
+[
+  {
+    "id": "db917fad-5ef5-462f-92d6-cef66d748952",
+    "name": "Prospect",
+    "position": 0,
+    "is_active": true
+  },
+  {
+    "id": "d398dfc6-f27a-4233-8d46-67f9dee5d859",
+    "name": "Customer",
+    "position": 1,
+    "is_active": true
+  },
+  {
+    "id": "773d8338-8658-49d1-acf7-179e5d8f904c",
+    "name": "Partner",
+    "position": 2,
+    "is_active": true
+  },
+  {
+    "id": "6e39462b-5e71-4081-9c07-533a224ace76",
+    "name": "Vendor",
+    "position": 3,
+    "is_active": true
+  },
+  {
+    "id": "029bca97-204f-4931-8b14-6725d2dbc52c",
+    "name": "Other",
+    "position": 4,
+    "is_active": true
+  }
+]

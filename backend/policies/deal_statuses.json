@@ -1,0 +1,30 @@
+{
+  "name": "deal_statuses",
+  "entity_type": "datatable",
+  "version": "default",
+  "scope": "{{POLICY_SCOPE}}",
+  "rules": [
+    {
+      "name": "admin_full",
+      "actions": [
+        "*"
+      ],
+      "effect": "EFFECT_ALLOW",
+      "roles": [
+        "admin",
+        "{{APP_SLUG}}-admin"
+      ]
+    },
+    {
+      "name": "member_read",
+      "actions": [
+        "read"
+      ],
+      "effect": "EFFECT_ALLOW",
+      "roles": [
+        "member",
+        "{{APP_SLUG}}-member"
+      ]
+    }
+  ]
+}

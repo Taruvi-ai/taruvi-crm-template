@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2527c3f5-8e59-4470-ba93-dee950cad86d",
+    "name": "Technology",
+    "position": 0,
+    "is_active": true
+  },
+  {
+    "id": "a54e5fd3-e3bc-4238-9bd6-9b6ba7d10af6",
+    "name": "Finance",
+    "position": 1,
+    "is_active": true
+  },
+  {
+    "id": "57521f33-dfe8-4c29-bbfc-c51725683569",
+    "name": "Healthcare",
+    "position": 2,
+    "is_active": true
+  },
+  {
+    "id": "ade0cecc-bbe0-4534-aff8-22ae4f5e2e92",
+    "name": "Retail",
+    "position": 3,
+    "is_active": true
+  },
+  {
+    "id": "5d1b0311-aa90-4d51-ba34-a84f3e97b639",
+    "name": "Manufacturing",
+    "position": 4,
+    "is_active": true
+  },
+  {
+    "id": "0fd55415-dc8b-4b6d-bebb-ed017738f13f",
+    "name": "Education",
+    "position": 5,
+    "is_active": true
+  },
+  {
+    "id": "e7ba661d-82ea-4627-be92-3cd0add074e4",
+    "name": "Real Estate",
+    "position": 6,
+    "is_active": true
+  },
+  {
+    "id": "13e5fc71-6b74-4f32-b01c-ed47236f3259",
+    "name": "Other",
+    "position": 8,
+    "is_active": true
+  }
+]

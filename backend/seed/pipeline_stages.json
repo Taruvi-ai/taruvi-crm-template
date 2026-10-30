@@ -1,0 +1,52 @@
+[
+  {
+    "id": "f6fd48a2-4704-4962-8dcd-79dcc42fffdb",
+    "pipeline_id": "7f40f919-b785-4286-8577-5487289f68d8",
+    "name": "Lead",
+    "position": 0,
+    "color": "#64748B",
+    "win_probability": 10,
+    "is_won": false,
+    "is_lost": false
+  },
+  {
+    "id": "9377f0a6-cea3-4907-9d81-94decf3ef47d",
+    "pipeline_id": "7f40f919-b785-4286-8577-5487289f68d8",
+    "name": "Qualified",
+    "position": 1,
+    "color": "#0EA5E9",
+    "win_probability": 25,
+    "is_won": false,
+    "is_lost": false
+  },
+  {
+    "id": "c7f73b91-e915-4eae-a35e-fe53b854da61",
+    "pipeline_id": "7f40f919-b785-4286-8577-5487289f68d8",
+    "name": "Proposal",
+    "position": 2,
+    "color": "#8B5CF6",
+    "win_probability": 50,
+    "is_won": false,
+    "is_lost": false
+  },
+  {
+    "id": "44e9b65b-9e22-4d90-ae62-37b1467d08b0",
+    "pipeline_id": "7f40f919-b785-4286-8577-5487289f68d8",
+    "name": "Negotiation",
+    "position": 3,
+    "color": "#F59E0B",
+    "win_probability": 75,
+    "is_won": false,
+    "is_lost": false
+  },
+  {
+    "id": "4d8c85de-ce38-4b26-813f-5b6991f8def5",
+    "pipeline_id": "7f40f919-b785-4286-8577-5487289f68d8",
+    "name": "Closed",
+    "position": 4,
+    "color": "#22C55E",
+    "win_probability": 100,
+    "is_won": true,
+    "is_lost": false
+  }
+]

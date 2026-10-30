@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "taruvi": {
+      "url": "https://<tenant>.taruvi.cloud/mcp/",
+      "headers": {
+        "Authorization": "Api-Key ${env:TARUVI_API_KEY}",
+        "X-App-Slug": "${env:TARUVI_APP_SLUG}"
+      }
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${env:CONTEXT7_API_KEY}"
+      }
+    }
+  }
+}

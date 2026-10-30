@@ -1,0 +1,2757 @@
+{
+  "name": "crm-template",
+  "title": "CRM template",
+  "description": "Single-tenant CRM template: 22 datatables. Replace {{APP_SLUG}} with the target app slug before pushing. Resources are listed in FK dependency order.",
+  "resources": [
+    {
+      "name": "account_types",
+      "description": "User-managed account type pick list (accounts.account_type_id).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_account_types_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_account_types_position",
+            "fields": [
+              "position"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "industries",
+      "description": "User-managed industry pick list (accounts.industry_id).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_industries_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_industries_position",
+            "fields": [
+              "position"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "team_members",
+      "description": "CRM team members (owners/assignees). App-owned; replaces owner FKs to the platform user table. Matched to the signed-in user by email (case-insensitive).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "first_name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "last_name",
+            "type": "string",
+            "constraints": {
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "format": "email",
+            "constraints": {
+              "required": true,
+              "maxLength": 320
+            }
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "constraints": {
+              "maxLength": 50
+            }
+          },
+          {
+            "name": "job_title",
+            "type": "string",
+            "constraints": {
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_team_members_email",
+            "fields": [
+              "email"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_team_members_active",
+            "fields": [
+              "is_active"
+            ]
+          },
+          {
+            "name": "idx_team_members_name",
+            "fields": [
+              "last_name",
+              "first_name"
+            ]
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "first_name",
+            "weight": "A"
+          },
+          {
+            "field": "last_name",
+            "weight": "A"
+          },
+          {
+            "field": "email",
+            "weight": "B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "accounts",
+      "description": "Companies / organizations.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "constraints": {
+              "maxLength": 50
+            }
+          },
+          {
+            "name": "website",
+            "type": "string",
+            "constraints": {
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "industry_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK industries.id."
+          },
+          {
+            "name": "account_type_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK account_types.id."
+          },
+          {
+            "name": "address",
+            "type": "object",
+            "comment": "{line1,line2,city,state,postal_code,country}"
+          },
+          {
+            "name": "owner_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK team_members.id."
+          },
+          {
+            "name": "custom_fields",
+            "type": "object",
+            "comment": "Keyed by field_definitions.field_key where module=account and storage=jsonb."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_accounts_name",
+            "fields": [
+              "name"
+            ]
+          },
+          {
+            "name": "idx_accounts_owner",
+            "fields": [
+              "owner_id"
+            ]
+          },
+          {
+            "name": "idx_accounts_industry",
+            "fields": [
+              "industry_id"
+            ]
+          },
+          {
+            "name": "idx_accounts_account_type",
+            "fields": [
+              "account_type_id"
+            ]
+          },
+          {
+            "name": "idx_accounts_custom_fields",
+            "type": "gin",
+            "fields": [
+              "custom_fields"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "owner_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_team_members"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "industry_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_industries"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "account_type_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_account_types"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "name",
+            "weight": "A"
+          },
+          {
+            "field": "phone",
+            "weight": "C"
+          }
+        ]
+      }
+    },
+    {
+      "name": "activities",
+      "description": "Calls, notes, tasks, emails against any record. Polymorphic: record_id has NO FK by design. record_type/record_id are nullable together (standalone tasks).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "record_type",
+            "type": "string",
+            "comment": "NULL for a standalone task. Both-null-or-both-set with record_id (app-enforced).",
+            "constraints": {
+              "enum": [
+                "account",
+                "contact",
+                "deal"
+              ],
+              "required": false
+            }
+          },
+          {
+            "name": "record_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "Polymorphic, no FK by design. Resolve against record_type. NULL for a standalone task.",
+            "constraints": {
+              "required": false
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "default": "note",
+            "constraints": {
+              "enum": [
+                "call",
+                "note",
+                "task",
+                "email",
+                "sms",
+                "meeting"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "constraints": {
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "body",
+            "type": "string"
+          },
+          {
+            "name": "due_at",
+            "type": "datetime"
+          },
+          {
+            "name": "completed_at",
+            "type": "datetime"
+          },
+          {
+            "name": "owner_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK team_members.id (assignee)."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_activities_record",
+            "fields": [
+              "record_type",
+              "record_id"
+            ]
+          },
+          {
+            "name": "idx_activities_type",
+            "fields": [
+              "type"
+            ]
+          },
+          {
+            "name": "idx_activities_owner_due",
+            "fields": [
+              "owner_id",
+              "due_at"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "owner_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_team_members"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "subject",
+            "weight": "A"
+          },
+          {
+            "field": "body",
+            "weight": "B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lead_sources",
+      "description": "User-managed lead source pick list (contacts.lead_source_id, deals.lead_source_id).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_lead_sources_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_lead_sources_position",
+            "fields": [
+              "position"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "contacts",
+      "description": "People.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "first_name",
+            "type": "string",
+            "constraints": {
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "last_name",
+            "type": "string",
+            "constraints": {
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "format": "email",
+            "constraints": {
+              "required": true,
+              "maxLength": 320
+            }
+          },
+          {
+            "name": "phone",
+            "type": "string",
+            "constraints": {
+              "maxLength": 50
+            }
+          },
+          {
+            "name": "account_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "owner_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK team_members.id."
+          },
+          {
+            "name": "lead_source_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK lead_sources.id."
+          },
+          {
+            "name": "email_status",
+            "type": "string",
+            "default": "active",
+            "constraints": {
+              "enum": [
+                "active",
+                "unconfirmed",
+                "unsubscribed",
+                "bounced"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "score",
+            "type": "integer",
+            "default": 0
+          },
+          {
+            "name": "custom_fields",
+            "type": "object",
+            "comment": "Keyed by field_definitions.field_key where module=contact and storage=jsonb."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_contacts_email",
+            "fields": [
+              "email"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_contacts_account",
+            "fields": [
+              "account_id"
+            ]
+          },
+          {
+            "name": "idx_contacts_owner",
+            "fields": [
+              "owner_id"
+            ]
+          },
+          {
+            "name": "idx_contacts_lead_source",
+            "fields": [
+              "lead_source_id"
+            ]
+          },
+          {
+            "name": "idx_contacts_status",
+            "fields": [
+              "email_status"
+            ]
+          },
+          {
+            "name": "idx_contacts_lastname",
+            "fields": [
+              "last_name"
+            ]
+          },
+          {
+            "name": "idx_contacts_custom_fields",
+            "type": "gin",
+            "fields": [
+              "custom_fields"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "account_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_accounts"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "owner_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_team_members"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "lead_source_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_lead_sources"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "first_name",
+            "weight": "A"
+          },
+          {
+            "field": "last_name",
+            "weight": "A"
+          },
+          {
+            "field": "email",
+            "weight": "B"
+          },
+          {
+            "field": "phone",
+            "weight": "C"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tags",
+      "description": "Tag vocabulary.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "constraints": {
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_tags_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_tags_active",
+            "fields": [
+              "is_active"
+            ]
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "name",
+            "weight": "A"
+          },
+          {
+            "field": "description",
+            "weight": "B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contact_tags",
+      "description": "Tag <-> contact join, true FKs both sides.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contact_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "tag_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_contact_tags_contact_tag",
+            "fields": [
+              "contact_id",
+              "tag_id"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_contact_tags_tag",
+            "fields": [
+              "tag_id"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "tag_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_tags"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "deal_roles",
+      "description": "Configurable roles a contact can hold on a deal.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_deal_roles_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "deal_statuses",
+      "description": "User-managed deal status pick list. outcome (open/won/lost) drives dashboard, kanban and filters; name is free text.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "default": "open",
+            "constraints": {
+              "enum": [
+                "open",
+                "won",
+                "lost"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_deal_statuses_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_deal_statuses_position",
+            "fields": [
+              "position"
+            ]
+          },
+          {
+            "name": "idx_deal_statuses_outcome",
+            "fields": [
+              "outcome"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "pipelines",
+      "description": "Deal boards.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_pipelines_pos",
+            "fields": [
+              "position"
+            ]
+          },
+          {
+            "name": "uq_pipelines_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "pipeline_stages",
+      "description": "Kanban columns.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "pipeline_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "color",
+            "type": "string",
+            "comment": "Hex colour, primary visual cue on the kanban board.",
+            "constraints": {
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "win_probability",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "maximum": 100,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "is_won",
+            "type": "boolean",
+            "default": false,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_lost",
+            "type": "boolean",
+            "default": false,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_stages_pipeline_pos",
+            "fields": [
+              "pipeline_id",
+              "position"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "pipeline_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_pipelines"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "deals",
+      "description": "Opportunities (deals) moving through a pipeline.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "amount",
+            "type": "number",
+            "default": 0
+          },
+          {
+            "name": "status_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK deal_statuses.id. Map open/won/lost via deal_statuses.outcome, never by name."
+          },
+          {
+            "name": "lead_source_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK lead_sources.id."
+          },
+          {
+            "name": "pipeline_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "stage_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "account_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "primary_contact_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "owner_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK team_members.id."
+          },
+          {
+            "name": "custom_fields",
+            "type": "object",
+            "comment": "Keyed by field_definitions.field_key where module=deal and storage=jsonb. Segment engine reads deal predicates from here, e.g. custom_fields->>'category_name'."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_deals_pipeline_stage",
+            "fields": [
+              "pipeline_id",
+              "stage_id"
+            ]
+          },
+          {
+            "name": "idx_deals_status_id",
+            "fields": [
+              "status_id"
+            ]
+          },
+          {
+            "name": "idx_deals_lead_source",
+            "fields": [
+              "lead_source_id"
+            ]
+          },
+          {
+            "name": "idx_deals_account",
+            "fields": [
+              "account_id"
+            ]
+          },
+          {
+            "name": "idx_deals_primary_contact",
+            "fields": [
+              "primary_contact_id"
+            ]
+          },
+          {
+            "name": "idx_deals_owner",
+            "fields": [
+              "owner_id"
+            ]
+          },
+          {
+            "name": "idx_deals_custom_fields",
+            "type": "gin",
+            "fields": [
+              "custom_fields"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "pipeline_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_pipelines"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "stage_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_pipeline_stages"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "account_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_accounts"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "primary_contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "owner_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_team_members"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "status_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_deal_statuses"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "lead_source_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_lead_sources"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "title",
+            "weight": "A"
+          }
+        ]
+      }
+    },
+    {
+      "name": "deal_contacts",
+      "description": "Deal <-> contact many-to-many carrying a role.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deal_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contact_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "role_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_deal_contacts_deal_contact_role",
+            "fields": [
+              "deal_id",
+              "contact_id",
+              "role_id"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_deal_contacts_contact",
+            "fields": [
+              "contact_id"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "deal_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_deals"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "role_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_deal_roles"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "field_groups",
+      "description": "Named collapsible sections that bucket field_definitions per module.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "module",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "contact",
+                "account",
+                "deal"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_repeatable",
+            "type": "boolean",
+            "comment": "When true the group defines the shape of ONE instance; a record holds 0..n instances in field_group_entries.",
+            "default": false,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "item_label",
+            "type": "string",
+            "comment": "Singular noun for one instance, e.g. 'Vehicle'. Used for 'Add Vehicle' / 'Vehicle 2'. NULL for non-repeatable groups.",
+            "constraints": {
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "max_entries",
+            "type": "integer",
+            "comment": "Maximum instances allowed. NULL = unlimited."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_field_groups_module_pos",
+            "fields": [
+              "module",
+              "position"
+            ]
+          },
+          {
+            "name": "uq_field_groups_module_name",
+            "fields": [
+              "module",
+              "name"
+            ],
+            "unique": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "field_definitions",
+      "description": "Every field, system and custom. source=system -> storage=column (real column, not deletable); source=custom -> storage=jsonb (lives in <module>.custom_fields keyed by field_key).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "group_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "module",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "contact",
+                "account",
+                "deal"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "field_key",
+            "type": "string",
+            "comment": "Stable key. For storage=jsonb this is the key inside <module>.custom_fields.",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "default": "custom",
+            "constraints": {
+              "enum": [
+                "system",
+                "custom"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "storage",
+            "type": "string",
+            "default": "jsonb",
+            "constraints": {
+              "enum": [
+                "column",
+                "jsonb"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "column_name",
+            "type": "string",
+            "comment": "Real column name on the module table. Non-null only when storage=column.",
+            "constraints": {
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 255
+            }
+          },
+          {
+            "name": "merge_tag",
+            "type": "string",
+            "comment": "Personalization tag e.g. %FIRSTNAME%. Keep NULL for sensitive fields.",
+            "constraints": {
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "field_type",
+            "type": "string",
+            "default": "text",
+            "constraints": {
+              "enum": [
+                "text",
+                "textarea",
+                "date",
+                "datetime",
+                "dropdown",
+                "listbox",
+                "radio",
+                "checkbox",
+                "hidden",
+                "money",
+                "number"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "options",
+            "type": "object",
+            "comment": "{\"choices\": [...]} for dropdown/listbox/radio."
+          },
+          {
+            "name": "is_enabled",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_required",
+            "type": "boolean",
+            "default": false,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "is_deletable",
+            "type": "boolean",
+            "default": true,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_field_defs_module_pos",
+            "fields": [
+              "module",
+              "position"
+            ]
+          },
+          {
+            "name": "idx_field_defs_group",
+            "fields": [
+              "group_id"
+            ]
+          },
+          {
+            "name": "uq_field_defs_module_key",
+            "fields": [
+              "module",
+              "field_key"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_field_defs_module_enabled",
+            "fields": [
+              "module",
+              "is_enabled"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "group_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_field_groups"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "label",
+            "weight": "A"
+          },
+          {
+            "field": "field_key",
+            "weight": "B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "field_group_entries",
+      "description": "One row per instance of a repeatable field group on a record. Exactly one of contact_id/account_id/deal_id is non-null and agrees with record_type.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "field_group_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "record_type",
+            "type": "string",
+            "comment": "Which parent FK is set. Redundant-by-design XOR partner of contact_id/account_id/deal_id (app-enforced).",
+            "constraints": {
+              "enum": [
+                "contact",
+                "account",
+                "deal"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "contact_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "account_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "deal_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "position",
+            "type": "integer",
+            "default": 0,
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "idx_fg_entries_group",
+            "fields": [
+              "field_group_id"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_contact",
+            "fields": [
+              "contact_id"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_account",
+            "fields": [
+              "account_id"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_deal",
+            "fields": [
+              "deal_id"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_contact_read",
+            "where": "contact_id IS NOT NULL",
+            "fields": [
+              "contact_id",
+              "field_group_id",
+              "position"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_account_read",
+            "where": "account_id IS NOT NULL",
+            "fields": [
+              "account_id",
+              "field_group_id",
+              "position"
+            ]
+          },
+          {
+            "name": "idx_fg_entries_deal_read",
+            "where": "deal_id IS NOT NULL",
+            "fields": [
+              "deal_id",
+              "field_group_id",
+              "position"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "field_group_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_field_groups"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "account_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_accounts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "deal_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_deals"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "field_group_entry_values",
+      "description": "One row per field per instance. Exactly one value_* column is non-null; blank values are never written. listbox stores one row per selected choice.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "entry_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "field_definition_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "field_key",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "field_type",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 8
+            }
+          },
+          {
+            "name": "contact_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "account_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "deal_id",
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "value_text",
+            "type": "string"
+          },
+          {
+            "name": "value_number",
+            "type": "number"
+          },
+          {
+            "name": "value_bool",
+            "type": "boolean"
+          },
+          {
+            "name": "value_date",
+            "type": "date"
+          },
+          {
+            "name": "value_datetime",
+            "type": "datetime"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "match_key",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "fgev_account",
+            "fields": [
+              "account_id"
+            ]
+          },
+          {
+            "name": "fgev_account_read",
+            "where": "(account_id IS NOT NULL)",
+            "fields": [
+              "account_id",
+              "entry_id"
+            ]
+          },
+          {
+            "name": "fgev_contact",
+            "fields": [
+              "contact_id"
+            ]
+          },
+          {
+            "name": "fgev_contact_read",
+            "where": "(contact_id IS NOT NULL)",
+            "fields": [
+              "contact_id",
+              "entry_id"
+            ]
+          },
+          {
+            "name": "fgev_deal",
+            "fields": [
+              "deal_id"
+            ]
+          },
+          {
+            "name": "fgev_deal_read",
+            "where": "(deal_id IS NOT NULL)",
+            "fields": [
+              "deal_id",
+              "entry_id"
+            ]
+          },
+          {
+            "name": "fgev_entry",
+            "fields": [
+              "entry_id"
+            ]
+          },
+          {
+            "name": "fgev_field_def",
+            "fields": [
+              "field_definition_id"
+            ]
+          },
+          {
+            "name": "uq_fgev_entry_field_key",
+            "where": "((field_type)::text <> 'listbox'::text)",
+            "fields": [
+              "entry_id",
+              "field_key"
+            ],
+            "unique": true
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "entry_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_field_group_entries"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "deal_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_deals"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "field_definition_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_field_definitions"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          },
+          {
+            "fields": [
+              "account_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_accounts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lists",
+      "description": "Subscription lists (marketing channel).",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "default": "email",
+            "constraints": {
+              "enum": [
+                "email",
+                "sms"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "channels",
+            "type": "array",
+            "comment": "Marketing channels this list collects consent for. Multi-select; `type` mirrors the first entry."
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_lists_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_lists_type",
+            "fields": [
+              "type"
+            ]
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "name",
+            "weight": "A"
+          },
+          {
+            "field": "description",
+            "weight": "B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_subscriptions",
+      "description": "A contact's place on a list.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "list_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "contact_id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "default": "subscribed",
+            "constraints": {
+              "enum": [
+                "subscribed",
+                "unsubscribed",
+                "bounced"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "comment": "Where the subscription came from; shown alongside Status on the contact record.",
+            "constraints": {
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "subscribed_at",
+            "type": "datetime"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_list_subs_list_contact",
+            "fields": [
+              "list_id",
+              "contact_id"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_list_subs_contact",
+            "fields": [
+              "contact_id"
+            ]
+          },
+          {
+            "name": "idx_list_subs_list_status",
+            "fields": [
+              "list_id",
+              "status"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "list_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_lists"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          },
+          {
+            "fields": [
+              "contact_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_contacts"
+            },
+            "x-actions": {
+              "onDelete": "CASCADE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "segments",
+      "description": "Dynamic saved filters. filter_criteria is a nested boolean tree that may reach into related objects via correlated EXISTS/NOT EXISTS. Computed on read, no materialization.",
+      "provider_type": "flat_table",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "format": "uuid",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "module",
+            "type": "string",
+            "comment": "The object being selected. Phase 1: always 'contact'.",
+            "default": "contact",
+            "constraints": {
+              "enum": [
+                "contact",
+                "account",
+                "deal"
+              ],
+              "required": true
+            }
+          },
+          {
+            "name": "filter_criteria",
+            "type": "object",
+            "comment": "{op: AND|OR, conditions: [{object, field, operator, value, quantifier?} | nested group]}. object != module compiles to correlated EXISTS/NOT EXISTS."
+          },
+          {
+            "name": "exclusion_criteria",
+            "type": "object",
+            "comment": "Identical shape to filter_criteria; matches are subtracted."
+          },
+          {
+            "name": "owner_id",
+            "type": "string",
+            "format": "uuid",
+            "comment": "FK team_members.id."
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "default": "now()"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "default": "now()"
+          }
+        ],
+        "primaryKey": [
+          "id"
+        ],
+        "indexes": [
+          {
+            "name": "uq_segments_name",
+            "fields": [
+              "name"
+            ],
+            "unique": true
+          },
+          {
+            "name": "idx_segments_module",
+            "fields": [
+              "module"
+            ]
+          },
+          {
+            "name": "idx_segments_filter_criteria",
+            "type": "gin",
+            "fields": [
+              "filter_criteria"
+            ]
+          },
+          {
+            "name": "idx_segments_owner",
+            "fields": [
+              "owner_id"
+            ]
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": [
+              "owner_id"
+            ],
+            "reference": {
+              "fields": [
+                "id"
+              ],
+              "resource": "{{APP_SLUG}}_team_members"
+            },
+            "x-actions": {
+              "onDelete": "SET NULL"
+            }
+          }
+        ],
+        "search_fields": [
+          {
+            "field": "name",
+            "weight": "A"
+          },
+          {
+            "field": "description",
+            "weight": "B"
+          }
+        ]
+      }
+    }
+  ]
+}

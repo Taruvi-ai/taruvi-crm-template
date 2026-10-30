@@ -1,0 +1,44 @@
+[
+  {
+    "id": "8ef8c6b6-3a5d-4d9f-a4c8-3d0530f968c8",
+    "name": "Website",
+    "position": 0,
+    "is_active": true
+  },
+  {
+    "id": "2b5b9bfc-1782-4912-b47d-ffa75601e61a",
+    "name": "Referral",
+    "position": 1,
+    "is_active": true
+  },
+  {
+    "id": "dea9589b-12fd-4b03-8a67-30d8b4eb1062",
+    "name": "Email campaign",
+    "position": 2,
+    "is_active": true
+  },
+  {
+    "id": "7eb13b31-9274-4924-81a6-364107056abe",
+    "name": "Social media",
+    "position": 3,
+    "is_active": true
+  },
+  {
+    "id": "eec19c7e-836e-49bc-9720-57a2a797eeeb",
+    "name": "Event",
+    "position": 4,
+    "is_active": true
+  },
+  {
+    "id": "64c8ae95-fbd5-4a89-b529-9e0021bd8fef",
+    "name": "Cold outreach",
+    "position": 5,
+    "is_active": true
+  },
+  {
+    "id": "0fb7629b-7a11-498c-8c13-9ae5352ad73a",
+    "name": "Other",
+    "position": 6,
+    "is_active": true
+  }
+]

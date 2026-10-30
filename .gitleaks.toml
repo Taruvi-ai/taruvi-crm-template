@@ -1,0 +1,9 @@
+# Extends the default ruleset with patterns gitleaks misses (SAST #1).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "taruvi-api-key"
+description = "Taruvi Api-Key header"
+regex = '''(?i)Api-Key\s+([0-9a-f]{64})'''
+secretGroup = 1

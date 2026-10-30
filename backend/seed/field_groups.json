@@ -1,0 +1,29 @@
+[
+  {
+    "id": "fe0dd2cd-9b64-4961-bf07-7eaf4491468c",
+    "module": "contact",
+    "name": "General Details",
+    "position": 0,
+    "is_repeatable": false,
+    "item_label": null,
+    "max_entries": null
+  },
+  {
+    "id": "cf58c7e0-4196-45ea-85dd-483e1d04d569",
+    "module": "account",
+    "name": "General Details",
+    "position": 0,
+    "is_repeatable": false,
+    "item_label": null,
+    "max_entries": null
+  },
+  {
+    "id": "f525e9a3-ed13-4c67-976b-d66c26b2292d",
+    "module": "deal",
+    "name": "General Details",
+    "position": 0,
+    "is_repeatable": false,
+    "item_label": null,
+    "max_entries": null
+  }
+]
