@@ -70,6 +70,9 @@ npm run build     # production build
 npm run start     # serve the build
 npm run deploy    # build + upload dist/ to Taruvi frontend workers
 ```
+##UTM Tracking
+
+https://taruvibase.com/?utm_source=github&utm_medium=readme&utm_campaign=taruvi-crm-template
 
 ## Tech stack
 
